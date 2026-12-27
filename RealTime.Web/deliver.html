@@ -20,7 +20,7 @@
     <div id="form">
       <div>
         <label style="color:brown; font-weight: bold;">API URL</label>
-        <input value="http://localhost:5050/send" id="path" />
+        <input value="" id="path" />
       </div>
       <div>
         <label>topic</label>
@@ -40,6 +40,7 @@
 
     <script>
       const $path = document.getElementById('path')
+      $path.value = (location.protocol.startsWith('http') ? location.origin : 'http://localhost:5050') + '/send'
       const $topic = document.getElementById('topic')
       const $message = document.getElementById('message')
       const $btnSend = document.getElementById('btn-send')

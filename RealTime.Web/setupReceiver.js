@@ -1,8 +1,12 @@
+// When the page is served by the server, connect back to it; when opened as a file, use the default port
+const serverOrigin = location.protocol.startsWith('http') ? location.origin : 'http://localhost:5050'
+const defaultWsUrl = serverOrigin.replace(/^http/, 'ws') + '/ws'
+
 const setupReceiver = (containerId, cbRecive) => {
   document.getElementById(containerId).innerHTML = `
     <div>
       <label style="color: brown; font-weight: bold">WS URL</label>
-      <input value="ws://localhost:5050/ws" id="inputUrl" />
+      <input value="${defaultWsUrl}" id="inputUrl" />
       <button id="btnConnect">connect</button>
       <p id="infoConnect" style="color: red">
         Try to connect WS server.
